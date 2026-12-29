@@ -247,7 +247,7 @@ Visit the official repository to get started:
 
 ### Android Installation
 
-Download the latest pre-compiled APK from the [Releases Page](https://github.com/EchoMusicApp/Echo-Music/releases/latest).
+Download the latest pre-compiled APK from the [Releases Page](https://github.com/imkuldeepdangi/KD-Music/releases/latest).
 
 <details>
 <summary><b>Building from Source</b></summary>
@@ -256,8 +256,8 @@ Download the latest pre-compiled APK from the [Releases Page](https://github.com
 1. **Clone the Repository**
 
    ```bash
-   git clone https://github.com/EchoMusicApp/Echo-Music.git
-   cd Echo-Music
+   git clone https://github.com/imkuldeepdangi/KD-Music.git
+   cd KD-Music
    ```
 
 2. **Configure Android SDK**

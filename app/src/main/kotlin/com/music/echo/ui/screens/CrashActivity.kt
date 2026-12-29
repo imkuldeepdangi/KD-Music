@@ -40,6 +40,7 @@ import androidx.core.content.FileProvider
 import echo.music.iad1tya.R
 import echo.music.iad1tya.ui.theme.echomusicTheme
 import echo.music.iad1tya.utils.CrashHandler
+import echo.music.iad1tya.utils.CrashLogStore
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -52,7 +53,9 @@ class CrashActivity : ComponentActivity() {
     enableEdgeToEdge()
 
     val crashLog =
-      intent.getStringExtra(CrashHandler.EXTRA_CRASH_LOG) ?: getString(R.string.crash_no_log)
+      CrashLogStore.sanitize(
+        intent.getStringExtra(CrashHandler.EXTRA_CRASH_LOG) ?: getString(R.string.crash_no_log),
+      )
 
     setContent {
       val darkTheme = isSystemInDarkTheme()
@@ -71,7 +74,7 @@ class CrashActivity : ComponentActivity() {
     val cm =
       getSystemService(android.content.Context.CLIPBOARD_SERVICE)
         as android.content.ClipboardManager
-    val clip = android.content.ClipData.newPlainText("CrashLog", crashLog)
+    val clip = android.content.ClipData.newPlainText("CrashLog", CrashLogStore.sanitize(crashLog))
     cm.setPrimaryClip(clip)
     android.widget.Toast.makeText(
         this,
@@ -85,9 +88,9 @@ class CrashActivity : ComponentActivity() {
     try {
 
       val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
-      val fileName = "echomusic_crash_$timestamp.txt"
+      val fileName = "kd-music-crash-$timestamp.txt"
       val crashFile = File(cacheDir, fileName)
-      crashFile.writeText(crashLog)
+      crashFile.writeText(CrashLogStore.sanitize(crashLog))
 
       val uri = FileProvider.getUriForFile(this, "${packageName}.FileProvider", crashFile)
 

@@ -55,7 +55,8 @@ class CrashHandler private constructor(private val applicationContext: Context) 
     }
 
     try {
-      val crashLog = buildCrashLog(throwable)
+      val crashLog = CrashLogStore.sanitize(buildCrashLog(throwable))
+      CrashLogStore.saveCrash(applicationContext, crashLog)
       Timber.e(throwable, "App crashed")
 
       val intent =
@@ -100,7 +101,7 @@ class CrashHandler private constructor(private val applicationContext: Context) 
       StringWriter().apply { throwable.printStackTrace(PrintWriter(this)) }.toString()
 
     return buildString {
-      appendLine("echomusic Crash Report")
+      appendLine("KD Music Crash Report")
       appendLine("=".repeat(50))
       appendLine()
       appendLine("Manufacturer: ${Build.MANUFACTURER}")
@@ -120,6 +121,11 @@ class CrashHandler private constructor(private val applicationContext: Context) 
     const val EXTRA_CRASH_LOG = "crash_log"
 
     fun install(context: Context) {
+      // Route non-fatal reportException() calls into the same on-device log
+      // store (last 5, sanitized) so they can be shared from Troubleshoot.
+      exceptionReporter = { throwable ->
+        CrashLogStore.appendNonFatal(context.applicationContext, throwable)
+      }
       val handler = CrashHandler(context.applicationContext)
       Thread.setDefaultUncaughtExceptionHandler(handler)
       Timber.d("CrashHandler installed")

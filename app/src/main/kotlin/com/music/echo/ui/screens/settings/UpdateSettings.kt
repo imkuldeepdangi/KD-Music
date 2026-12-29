@@ -109,7 +109,7 @@ fun UpdateSettings(
     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
       try {
         val connection =
-          java.net.URL("https://api.github.com/repos/imkuldeepdangi/Echo-Music/releases/latest")
+          java.net.URL("https://api.github.com/repos/imkuldeepdangi/KD-Music/releases/latest")
             .openConnection()
             .apply {
               connectTimeout = 15_000
@@ -171,7 +171,7 @@ fun UpdateSettings(
               if (newerVersionAvailable && !latestApkUrl.isNullOrBlank()) {
                 context.safeOpenUri(latestApkUrl!!)
               } else {
-                context.safeOpenUri("https://github.com/imkuldeepdangi/Echo-Music/releases")
+                context.safeOpenUri("https://github.com/imkuldeepdangi/KD-Music/releases")
               }
             },
           ),

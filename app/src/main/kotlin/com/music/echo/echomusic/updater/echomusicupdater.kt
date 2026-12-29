@@ -345,7 +345,7 @@ fun UpdateScreen(navController: NavHostController) {
                     } else {
                       val urlToDownload =
                         currentStatus.apkUrl
-                          ?: "https://github.com/imkuldeepdangi/Echo-Music/releases/download/${currentStatus.version}/KD-Music-${if (currentStatus.version.startsWith("v")) currentStatus.version else "v" + currentStatus.version}-arm64.apk"
+                          ?: "https://github.com/imkuldeepdangi/KD-Music/releases/download/${currentStatus.version}/KD-Music-${if (currentStatus.version.startsWith("v")) currentStatus.version else "v" + currentStatus.version}-arm64.apk"
 
                       val constraints =
                         Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
@@ -699,7 +699,7 @@ suspend fun checkForUpdate(
   withContext(Dispatchers.IO) {
     try {
       val json =
-        openTimedStream("https://api.github.com/repos/imkuldeepdangi/Echo-Music/releases/latest")
+        openTimedStream("https://api.github.com/repos/imkuldeepdangi/KD-Music/releases/latest")
           .bufferedReader()
           .use { it.readText() }
       val targetRelease = JSONObject(json)
@@ -720,7 +720,7 @@ suspend fun checkForUpdate(
         try {
           val changelogJson =
             openTimedStream(
-                "https://github.com/imkuldeepdangi/Echo-Music/releases/download/$tagWithPrefix/changelog.json",
+                "https://github.com/imkuldeepdangi/KD-Music/releases/download/$tagWithPrefix/changelog.json",
               )
               .bufferedReader()
               .use { it.readText() }
@@ -851,7 +851,7 @@ suspend fun fetchChangelogForVersion(currentVersion: String): WhatsNewInfo? =
     try {
       val cleanCurrent = currentVersion.removePrefix("b").removePrefix("v").trim()
       val releasesJson =
-        openTimedStream("https://api.github.com/repos/imkuldeepdangi/Echo-Music/releases")
+        openTimedStream("https://api.github.com/repos/imkuldeepdangi/KD-Music/releases")
           .bufferedReader()
           .use { it.readText() }
       val releases = JSONArray(releasesJson)
@@ -873,7 +873,7 @@ suspend fun fetchChangelogForVersion(currentVersion: String): WhatsNewInfo? =
       try {
         val changelogJson =
           openTimedStream(
-              "https://github.com/imkuldeepdangi/Echo-Music/releases/download/$tag/changelog.json",
+              "https://github.com/imkuldeepdangi/KD-Music/releases/download/$tag/changelog.json",
             )
             .bufferedReader()
             .use { it.readText() }

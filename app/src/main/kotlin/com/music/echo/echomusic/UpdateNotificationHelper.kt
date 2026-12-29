@@ -18,7 +18,7 @@ object UpdateNotificationHelper {
   private const val CHANNEL_ID = "updates"
   private const val NOTIFICATION_ID = 1001
 
-  fun showUpdateNotification(context: Context, versionName: String) {
+  fun showUpdateNotification(context: Context, versionName: String, apkUrl: String? = null) {
     val nm = context.getSystemService(NotificationManager::class.java)
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -31,8 +31,10 @@ object UpdateNotificationHelper {
       nm.createNotificationChannel(channel)
     }
 
-    val apkUrl = "https://github.com/imkuldeepdangi/Echo-Music/releases/latest"
-    val intent = Intent(Intent.ACTION_VIEW, apkUrl.toUri())
+    val downloadUrl =
+      apkUrl?.takeIf { it.isNotBlank() }
+        ?: "https://github.com/imkuldeepdangi/KD-Music/releases/latest"
+    val intent = Intent(Intent.ACTION_VIEW, downloadUrl.toUri())
 
     val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     val pending = PendingIntent.getActivity(context, NOTIFICATION_ID, intent, flags)

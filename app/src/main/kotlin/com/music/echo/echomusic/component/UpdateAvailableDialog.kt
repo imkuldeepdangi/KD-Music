@@ -26,6 +26,8 @@ import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
  * @param version The latest version tag or display string.
  * @param changelog Pre-parsed structured changelog sections, if available.
  * @param description Raw release description or fallback Markdown text.
+ * @param apkUrl Direct APK download URL from the release assets, if known.
+ *   Falls back to the releases page when null/blank.
  * @param onDismiss Invoked when the user dismisses the dialog.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -34,6 +36,7 @@ fun UpdateAvailableDialog(
   version: String,
   changelog: List<ChangelogSection>,
   description: String?,
+  apkUrl: String? = null,
   onDismiss: () -> Unit,
 ) {
   val context = LocalContext.current
@@ -196,7 +199,10 @@ fun UpdateAvailableDialog(
           Button(
             onClick = {
               onDismiss()
-              context.safeOpenUri("https://github.com/imkuldeepdangi/Echo-Music/releases/latest")
+              context.safeOpenUri(
+                apkUrl?.takeIf { it.isNotBlank() }
+                  ?: "https://github.com/imkuldeepdangi/KD-Music/releases/latest",
+              )
             },
             shape = actionShape,
           ) {
