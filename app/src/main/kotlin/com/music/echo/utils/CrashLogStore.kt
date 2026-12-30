@@ -41,13 +41,20 @@ object CrashLogStore {
 
   private val keyValueRegex =
     Regex(
-      "(?i)\b($sensitiveKeys)\b(\s*[:=]\s*)("[^"]*"|'[^']*'|[^\s,;\)\]]+)",
+      "\\b($sensitiveKeys)\\b(\\s*[:=]\\s*)(\"[^\"]*\"|'[^']*'|[^\\s,;\\)\\]]+)",
+      RegexOption.IGNORE_CASE,
     )
-  private val authorizationRegex = Regex("(?i)(authorization\s*[:=]\s*)(bearer\s+)?\S+")
-  private val bearerRegex = Regex("(?i)\bbearer\s+[A-Za-z0-9._~+/=-]+")
-  private val cookieRegex = Regex("(?im)^(\s*(?:set-)?cookie\s*[:=]).*$")
+  private val authorizationRegex =
+    Regex("(authorization\\s*[:=]\\s*)(bearer\\s+)?\\S+", RegexOption.IGNORE_CASE)
+  private val bearerRegex =
+    Regex("\\bbearer\\s+[A-Za-z0-9._~+/=-]+", RegexOption.IGNORE_CASE)
+  private val cookieRegex =
+    Regex(
+      "^(\\s*(?:set-)?cookie\\s*[:=]).*" + '$',
+      setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE),
+    )
   private val urlParamRegex =
-    Regex("(?i)([?&](?:$sensitiveKeys|key|sig|signature)=)[^&\s]+")
+    Regex("([?&](?:$sensitiveKeys|key|sig|signature)=)[^&\\s]+", RegexOption.IGNORE_CASE)
 
   /** Remove anything that looks like a credential from [text]. */
   fun sanitize(text: String): String {
